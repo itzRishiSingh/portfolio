@@ -1425,45 +1425,59 @@
         overflow-y: auto;
         height: auto;
         width: 100%;
+        max-width: 100%;
       }
       .shell {
+        display: block;
         height: auto;
         min-height: 100vh;
         width: 100%;
+        max-width: 100%;
         overflow: visible;
-        grid-template-rows: auto auto;
       }
       .titlebar {
         position: sticky;
         top: 0;
         z-index: 60;
+        width: 100%;
+        max-width: 100%;
         min-height: var(--topbar-h);
+        box-sizing: border-box;
       }
       .workspace, .workspace.insp-collapsed {
-        grid-template-columns: 1fr;
+        display: block;
         height: auto;
         width: 100%;
+        max-width: 100%;
       }
       .tool-rail {
+        width: 100%;
+        max-width: 100%;
+        min-width: 0;
         border-right: none;
         border-bottom: 1px solid var(--border);
         overflow: visible;
         padding: 10px 12px;
         gap: 10px;
+        box-sizing: border-box;
       }
       .rail-section-head:first-child { display: none; }
       .rail-nav {
+        display: flex;
         flex-direction: row;
+        width: 100%;
+        max-width: 100%;
+        min-width: 0;
         overflow-x: auto;
         -webkit-overflow-scrolling: touch;
         scrollbar-width: none;
-        padding-bottom: 3px;
+        padding-bottom: 2px;
         gap: 6px;
       }
       .rail-nav::-webkit-scrollbar { display: none; }
       .rail-tab {
         width: auto;
-        flex-shrink: 0;
+        flex: 0 0 auto;
         min-height: 36px;
         padding: 6px 10px;
         font-size: 10px;
@@ -1476,9 +1490,12 @@
         align-items: center;
         justify-content: space-between;
         gap: 12px;
-        padding-top: 2px;
+        width: 100%;
+        max-width: 100%;
+        min-width: 0;
       }
       .matrix-widget-head {
+        display: flex;
         flex-direction: column;
         align-items: flex-start;
         justify-content: center;
@@ -1489,24 +1506,41 @@
       }
       .matrix-bezel {
         width: 190px;
-        max-width: 62%;
+        max-width: 60%;
+        min-width: 0;
         padding: 6px 6px 4px;
+        flex-shrink: 1;
       }
       .matrix-meta { margin-top: 3px; font-size: 8px; }
 
-      .work-bay { overflow: visible; padding: 12px; }
-      .bay-inner { padding: 14px; min-height: auto; }
+      .work-bay {
+        width: 100%;
+        max-width: 100%;
+        min-width: 0;
+        overflow: visible;
+        padding: 12px;
+        box-sizing: border-box;
+      }
+      .bay-inner {
+        width: 100%;
+        max-width: 100%;
+        min-width: 0;
+        padding: 14px;
+        min-height: auto;
+        box-sizing: border-box;
+        overflow: hidden;
+      }
       .hero-panel {
-        grid-template-columns: 1fr;
+        grid-template-columns: minmax(0, 1fr);
         gap: 16px;
         padding: 14px;
       }
       .portrait-bezel { max-width: 220px; width: 100%; }
       .readout-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
-      .ach-grid, .spec-grid-2 { grid-template-columns: 1fr; }
+      .ach-grid, .spec-grid-2 { grid-template-columns: minmax(0, 1fr); }
       .tb-status { display: none; }
-      .contact-row { flex-wrap: wrap; }
-      .edu-row { flex-wrap: wrap; }
+      .contact-row, .edu-row { flex-wrap: wrap; }
+      .contact-row > div, .edu-row > div { min-width: 0; flex: 1 1 180px; }
     }
 
     @media (max-width: 600px) {
@@ -1514,12 +1548,14 @@
         padding: 0 10px;
         gap: 6px;
       }
-      .tb-left, .tb-right { gap: 6px; }
+      .tb-left, .tb-right { gap: 5px; flex-shrink: 0; }
       .tb-title { display: none; }
+      .spec-label-full { display: none; }
+      .spec-label-short { display: inline !important; }
       .unit-badge {
         padding: 4px 8px;
-        font-size: 10px;
-        letter-spacing: 0.1em;
+        font-size: 9.5px;
+        letter-spacing: 0.08em;
       }
       .titlebar .keycap-sm {
         min-height: 30px;
@@ -1530,7 +1566,7 @@
       #printBtn { padding: 4px 7px; }
 
       .tool-rail { padding: 8px 10px; gap: 8px; }
-      .matrix-bezel { width: 168px; max-width: 60%; }
+      .matrix-bezel { width: 168px; max-width: 58%; }
 
       .work-bay { padding: 8px 8px 24px; }
       .bay-inner { padding: 12px; border-radius: 6px; }
@@ -1540,24 +1576,24 @@
       .tick-b::after { width: 8px; height: 8px; }
 
       .module-header { padding-bottom: 10px; margin-bottom: 12px; }
-      .module-title { font-size: 1.32rem; }
+      .module-title { font-size: 1.3rem; }
       .module-sub { font-size: 12.5px; }
 
       .lcd { padding: 9px 10px; }
       .lcd-strip { gap: 8px; }
-      .lcd-readout-group { gap: 8px 12px; }
-      .lcd-text { font-size: 10px; letter-spacing: 0.08em; }
+      .lcd-readout-group { gap: 6px 12px; }
+      .lcd-text { font-size: 10px; letter-spacing: 0.07em; }
       .signal-meter { display: none; }
 
       .hero-panel { padding: 12px; }
-      .hero-name { font-size: 2rem; }
-      .hero-role { font-size: 10px; }
+      .hero-name { font-size: 1.95rem; }
+      .hero-role { font-size: 10px; letter-spacing: 0.07em; }
       .hero-bio { font-size: 13px; margin-bottom: 14px; }
       .hero-actions { gap: 6px; }
       .hero-actions .keycap {
         min-height: 36px;
         padding: 6px 10px;
-        font-size: 10px;
+        font-size: 9.5px;
         flex: 1 1 auto;
       }
       .portrait-bezel {
@@ -1566,7 +1602,7 @@
       }
 
       .readout-tile { padding: 10px; }
-      .readout-num { font-size: 19px; }
+      .readout-num { font-size: 18px; }
       .readout-sub { font-size: 8.5px; }
 
       .controls-bar { gap: 8px; }
@@ -1667,7 +1703,8 @@
         </button>
 
         <button type="button" class="keycap keycap-sm" id="inspToggle" aria-expanded="true" aria-controls="inspectorPanel">
-          <span>SPEC_PANEL</span>
+          <span class="spec-label-full">SPEC_PANEL</span>
+          <span class="spec-label-short" style="display:none;">SPEC</span>
         </button>
 
         <button type="button" class="keycap keycap-sm" id="themeToggle" aria-label="Switch to dark TX-6 chassis">
