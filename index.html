@@ -1485,33 +1485,34 @@
       }
       .rail-indicator, .rail-grille-pad { display: none; }
 
-      /* Compact horizontal clock strip on tablet & phone */
+      /* Centered LED clock strip at the top on tablet & phone */
       .matrix-widget {
+        order: -1;
         display: flex;
-        flex-direction: row;
+        flex-direction: column;
         align-items: center;
-        justify-content: space-between;
-        gap: 12px;
+        justify-content: center;
+        gap: 4px;
         width: 100%;
         max-width: 100%;
         min-width: 0;
       }
       .matrix-widget-head {
         display: flex;
-        flex-direction: column;
-        align-items: flex-start;
+        flex-direction: row;
+        align-items: center;
         justify-content: center;
-        gap: 3px;
+        gap: 10px;
+        width: 100%;
         padding: 0;
         margin-bottom: 0 !important;
-        flex-shrink: 0;
       }
       .matrix-bezel {
-        width: 190px;
-        max-width: 60%;
+        width: 196px;
+        max-width: 100%;
         min-width: 0;
         padding: 6px 6px 4px;
-        flex-shrink: 1;
+        margin: 0 auto;
       }
       .matrix-meta { margin-top: 3px; font-size: 8px; }
 
@@ -1568,7 +1569,7 @@
       #printBtn { padding: 4px 7px; }
 
       .tool-rail { padding: 8px 10px; gap: 8px; }
-      .matrix-bezel { width: 168px; max-width: 58%; }
+      .matrix-bezel { width: 184px; max-width: 100%; }
 
       .work-bay { padding: 8px 8px 24px; }
       .bay-inner { padding: 12px; border-radius: 6px; }
