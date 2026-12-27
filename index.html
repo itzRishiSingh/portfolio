@@ -365,13 +365,7 @@
       border-radius: 6px;
       padding: 8px 8px 6px;
       box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.52);
-      cursor: pointer;
-      transition: border-color 140ms ease;
       width: 100%;
-    }
-
-    .matrix-bezel:hover {
-      border-color: var(--accent);
     }
 
     .matrix-canvas {
@@ -390,70 +384,6 @@
       letter-spacing: 0.13em;
       text-transform: uppercase;
       color: var(--lcd-dim);
-    }
-
-    /* =====================================================================
-       MIXING-CONSOLE FADER SLIDERS
-       ===================================================================== */
-    .fader-row {
-      display: grid;
-      gap: 6px;
-    }
-
-    .fader-head {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-    }
-
-    .fader {
-      -webkit-appearance: none;
-      appearance: none;
-      width: 100%;
-      height: 6px;
-      border-radius: 3px;
-      background: var(--recessed);
-      border: 1px solid var(--border);
-      box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.16);
-      outline: none;
-      cursor: pointer;
-    }
-
-    .fader::-webkit-slider-thumb {
-      -webkit-appearance: none;
-      appearance: none;
-      width: 16px;
-      height: 22px;
-      border-radius: 3px;
-      background-color: var(--thumb-bg);
-      background-image: linear-gradient(
-        to right,
-        transparent calc(50% - 0.75px),
-        #FFFFFF calc(50% - 0.75px),
-        #FFFFFF calc(50% + 0.75px),
-        transparent calc(50% + 0.75px)
-      );
-      border: 1px solid var(--border-strong);
-      box-shadow: 0 2px 0 var(--thumb-lip);
-      cursor: grab;
-    }
-
-    .fader::-moz-range-thumb {
-      width: 16px;
-      height: 22px;
-      border-radius: 3px;
-      background-color: var(--thumb-bg);
-      background-image: linear-gradient(
-        to right,
-        transparent calc(50% - 0.75px),
-        #FFFFFF calc(50% - 0.75px),
-        #FFFFFF calc(50% + 0.75px),
-        transparent calc(50% + 0.75px)
-      );
-      border: 1px solid var(--border-strong);
-      box-shadow: 0 2px 0 var(--thumb-lip);
-      cursor: grab;
     }
 
     /* =====================================================================
@@ -1620,13 +1550,13 @@
         <div>
           <div class="rail-section-head" style="margin-bottom:5px;">
             <span class="mono-label">MATRIX 31×7</span>
-            <span class="mono-label">CLICK</span>
+            <span class="mono-label">LIVE</span>
           </div>
-          <div class="matrix-bezel" id="matrixBox" role="button" tabindex="0" aria-label="Interactive LED dot matrix display. Click to cycle display mode.">
+          <div class="matrix-bezel" id="matrixBox" aria-label="Live LED dot matrix clock">
             <canvas class="matrix-canvas" id="dotMatrix" width="217" height="49"></canvas>
             <div class="matrix-meta">
-              <span id="matrixModeLabel">MODE: TEXT</span>
-              <span>12 FPS</span>
+              <span id="matrixModeLabel">MODE: CLOCK</span>
+              <span>LOCAL</span>
             </div>
           </div>
         </div>
@@ -1779,7 +1709,7 @@
               <div>
                 <div class="module-kicker"><span class="led amber" aria-hidden="true"></span>03 / GALLERY &middot; ARCHIVE</div>
                 <h2 class="module-title">Moments, Press &amp; Certificates</h2>
-                <p class="module-sub">Adjust tile density using the Gallery Zoom fader in <code>SPEC_PANEL</code>. Click any frame to expand.</p>
+                <p class="module-sub">Click any frame to expand and inspect full-size photos, press clippings, and certificates.</p>
               </div>
               <span class="mono-label" id="galTotalLabel">18 FRAMES</span>
             </div>
@@ -1894,29 +1824,6 @@
           <button type="button" class="keycap keycap-primary keycap-sm" id="inspOpenBtn" style="width:100%;display:none;">
             OPEN FULL INSPECT
           </button>
-        </div>
-
-        <div class="insp-card">
-          <div class="insp-card-head">
-            <span class="mono-label">CONTROLS</span>
-            <span class="led amber" aria-hidden="true"></span>
-          </div>
-          <div style="display:grid;gap:12px;">
-            <div class="fader-row">
-              <div class="fader-head">
-                <span class="mono-label">SIGNAL GAIN</span>
-                <span class="mono-label" id="gainVal">70%</span>
-              </div>
-              <input type="range" class="fader" id="gainFader" min="20" max="100" value="70" aria-label="Signal meter gain" />
-            </div>
-            <div class="fader-row">
-              <div class="fader-head">
-                <span class="mono-label">GALLERY ZOOM</span>
-                <span class="mono-label" id="zoomVal">220PX</span>
-              </div>
-              <input type="range" class="fader" id="zoomFader" min="150" max="340" value="220" aria-label="Gallery thumbnail size" />
-            </div>
-          </div>
         </div>
 
         <div class="insp-card" style="margin-top:auto;">
@@ -2402,25 +2309,7 @@
       btn.addEventListener('click', () => switchView(btn.dataset.jump));
     });
 
-    // =========================================================================
-    // FADER CONTROLS (Signal Gain & Gallery Zoom)
-    // =========================================================================
-    let signalGain = 0.7;
-    const gainFader = document.getElementById('gainFader');
-    const gainVal = document.getElementById('gainVal');
-    gainFader.addEventListener('input', e => {
-      signalGain = Number(e.target.value) / 100;
-      gainVal.textContent = e.target.value + '%';
-    });
-
-    const zoomFader = document.getElementById('zoomFader');
-    const zoomVal = document.getElementById('zoomVal');
     const galleryGrid = document.getElementById('galleryGrid');
-    zoomFader.addEventListener('input', e => {
-      const px = e.target.value + 'px';
-      zoomVal.textContent = px.toUpperCase();
-      galleryGrid.style.setProperty('--gal-min', px);
-    });
 
     // =========================================================================
     // ACHIEVEMENTS, GALLERY, TIMELINE & INSPECTOR SYNC
@@ -2711,18 +2600,13 @@
     const ctx = matrixCanvas.getContext('2d');
 
     const COLS = 31, ROWS = 7;
-    const MODES = ['TEXT', 'WAVE', 'CLOCK', 'SCAN'];
-    let modeIdx = 0;
     let tick = 0;
     let rafId = null;
     let lastDraw = 0;
 
-    // Crisp 3x5 / 4x5 uppercase bitmap font for scrolling text & clock
+    // Crisp 5x5 bitmap font for live HH:MM clock readout
     const FONT = {
-      ' ': [0,0,0,0,0],
-      '-': [0,0,14,0,0],
       ':': [0,4,0,4,0],
-      '.': [0,0,0,0,4],
       '0': [14,17,17,17,14],
       '1': [4,12,4,4,14],
       '2': [14,1,14,16,31],
@@ -2732,33 +2616,13 @@
       '6': [14,16,30,17,14],
       '7': [31,1,2,4,4],
       '8': [14,17,14,17,14],
-      '9': [14,17,15,1,14],
-      'A': [14,17,31,17,17],
-      'B': [30,17,30,17,30],
-      'C': [14,16,16,16,14],
-      'D': [30,17,17,17,30],
-      'E': [31,16,30,16,31],
-      'F': [31,16,30,16,16],
-      'G': [14,16,23,17,14],
-      'H': [17,17,31,17,17],
-      'I': [14,4,4,4,14],
-      'L': [16,16,16,16,31],
-      'M': [17,27,21,17,17],
-      'N': [17,25,21,19,17],
-      'O': [14,17,17,17,14],
-      'P': [30,17,30,16,16],
-      'R': [30,17,30,20,18],
-      'S': [15,16,14,1,30],
-      'T': [31,4,4,4,4],
-      'U': [17,17,17,17,14],
-      'W': [17,17,21,27,17],
-      'Y': [17,17,10,4,4]
+      '9': [14,17,15,1,14]
     };
 
     function buildTextCols(str) {
       const cols = [];
-      for (const ch of str.toUpperCase()) {
-        const g = FONT[ch] || FONT[' '];
+      for (const ch of str) {
+        const g = FONT[ch] || [0,0,0,0,0];
         for (let b = 4; b >= 0; b--) {
           let col = 0;
           for (let r = 0; r < 5; r++) {
@@ -2771,49 +2635,21 @@
       return cols;
     }
 
-    const scrollCols = buildTextCols('  RISHI SINGH  RS-11  SWAMN  IITS  ');
-
     function drawMatrix() {
       ctx.clearRect(0, 0, matrixCanvas.width, matrixCanvas.height);
       const cell = 7;
-      const mode = MODES[modeIdx];
       const grid = Array.from({ length: ROWS }, () => new Array(COLS).fill(0));
-
-      if (mode === 'TEXT') {
-        const offset = tick % scrollCols.length;
-        for (let c = 0; c < COLS; c++) {
-          const colMask = scrollCols[(offset + c) % scrollCols.length];
-          for (let r = 0; r < ROWS; r++) {
-            if ((colMask >> r) & 1) grid[r][c] = (c === 0 || c === COLS - 1) ? 1 : 1;
-          }
-        }
-        grid[0][tick % COLS] = 2;
-      } else if (mode === 'WAVE') {
-        for (let c = 0; c < COLS; c++) {
-          const h = Math.round(((Math.sin((c * 0.42) + tick * 0.45) + 1) * 0.5) * 6 * signalGain);
-          for (let r = ROWS - 1; r >= ROWS - 1 - h; r--) {
-            if (r >= 0) grid[r][c] = (r === ROWS - 1 - h && h >= 4) ? 2 : 1;
-          }
-        }
-      } else if (mode === 'CLOCK') {
-        const now = new Date();
-        const ts = pad2(now.getHours()) + ':' + pad2(now.getMinutes());
-        const tc = buildTextCols(ts);
-        const startCol = Math.max(0, Math.floor((COLS - tc.length) / 2));
-        for (let i = 0; i < tc.length && startCol + i < COLS; i++) {
-          for (let r = 0; r < ROWS; r++) {
-            if ((tc[i] >> r) & 1) grid[r][startCol + i] = 1;
-          }
-        }
-        if (tick % 6 < 3) grid[6][COLS - 1] = 2;
-      } else {
-        const pos = Math.abs((tick % ((COLS - 1) * 2)) - (COLS - 1));
+      const now = new Date();
+      const ts = pad2(now.getHours()) + ':' + pad2(now.getMinutes());
+      const tc = buildTextCols(ts);
+      const startCol = Math.max(0, Math.floor((COLS - tc.length) / 2));
+      for (let i = 0; i < tc.length && startCol + i < COLS; i++) {
         for (let r = 0; r < ROWS; r++) {
-          grid[r][pos] = 2;
-          if (pos - 1 >= 0) grid[r][pos - 1] = 1;
-          if (pos + 1 < COLS) grid[r][pos + 1] = 1;
+          if ((tc[i] >> r) & 1) grid[r][startCol + i] = 1;
         }
       }
+      // Subtle pulsing seconds indicator dot in bottom-right corner
+      if (now.getSeconds() % 2 === 0) grid[6][COLS - 1] = 2;
 
       for (let r = 0; r < ROWS; r++) {
         for (let c = 0; c < COLS; c++) {
@@ -2825,12 +2661,12 @@
         }
       }
 
-      // Update mini OLED signal meter
+      // Update mini OLED signal meter with steady gentle motion
       signalBars.forEach((bar, i) => {
         const raw = (Math.sin(tick * 0.55 + i * 1.1) + 1) * 0.5;
-        const h = Math.max(3, Math.round((4 + raw * 13) * signalGain));
+        const h = Math.max(3, Math.round(4 + raw * 11));
         bar.style.height = h + 'px';
-        bar.classList.toggle('peak', h >= 14);
+        bar.classList.toggle('peak', h >= 13);
       });
     }
 
@@ -2848,18 +2684,6 @@
       if (prefersReduced) { drawMatrix(); return; }
       if (!rafId && !document.hidden) rafId = requestAnimationFrame(loopMatrix);
     }
-
-    function cycleMatrixMode() {
-      modeIdx = (modeIdx + 1) % MODES.length;
-      matrixModeLabel.textContent = 'MODE: ' + MODES[modeIdx];
-      drawMatrix();
-      showToast('MATRIX: ' + MODES[modeIdx]);
-    }
-
-    matrixBox.addEventListener('click', cycleMatrixMode);
-    matrixBox.addEventListener('keydown', e => {
-      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); cycleMatrixMode(); }
-    });
 
     document.addEventListener('visibilitychange', () => {
       if (document.hidden && rafId) {
