@@ -2026,6 +2026,15 @@
                   Open
                 </a>
               </div>
+              <div class="contact-row">
+                <div>
+                  <span class="contact-key">LinkedIn</span>
+                  <a id="contactLinkedin" href="https://www.linkedin.com/in/rishi-singh-swamn/" target="_blank" rel="noopener noreferrer" style="color:var(--accent);text-decoration:none;font-weight:600;">linkedin.com/in/rishi-singh-swamn</a>
+                </div>
+                <a href="https://www.linkedin.com/in/rishi-singh-swamn/" target="_blank" rel="noopener noreferrer" class="btn btn-secondary" style="min-height:36px;padding:6px 12px;font-size:0.84rem;">
+                  Open
+                </a>
+              </div>
             </div>
           </div>
         </div>
@@ -2084,7 +2093,9 @@
       school: 'Sunbeam School Mughalsarai',
       email: 'rishisingh@swamn.com',
       githubUrl: 'https://github.com/itzRishiSingh',
-      githubLabel: 'github.com/itzRishiSingh'
+      githubLabel: 'github.com/itzRishiSingh',
+      linkedinUrl: 'https://www.linkedin.com/in/rishi-singh-swamn/',
+      linkedinLabel: 'linkedin.com/in/rishi-singh-swamn'
     };
 
     const EVENT_IMAGES = {
@@ -2440,6 +2451,9 @@
     const linksEl = document.getElementById('contactLinks');
     linksEl.textContent = PROFILE.githubLabel;
     linksEl.href = PROFILE.githubUrl;
+    const linkedinEl = document.getElementById('contactLinkedin');
+    linkedinEl.textContent = PROFILE.linkedinLabel;
+    linkedinEl.href = PROFILE.linkedinUrl;
     document.getElementById('footerName').innerHTML = '&copy; 2026 ' + escapeHtml(PROFILE.name) + ' &middot; ' + escapeHtml(PROFILE.school);
 
     // Theme toggle (default: white/light, bumped key so previous dark choice resets)
