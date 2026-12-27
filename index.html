@@ -1461,7 +1461,8 @@
         gap: 10px;
         box-sizing: border-box;
       }
-      .rail-section-head:first-child { display: none; }
+      .tool-rail > .rail-section-head { display: none; }
+      .rail-tab:focus-visible { outline-offset: -2px; }
       .rail-nav {
         display: flex;
         flex-direction: row;
@@ -1487,6 +1488,7 @@
       /* Compact horizontal clock strip on tablet & phone */
       .matrix-widget {
         display: flex;
+        flex-direction: row;
         align-items: center;
         justify-content: space-between;
         gap: 12px;
